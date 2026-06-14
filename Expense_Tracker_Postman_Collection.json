@@ -1,0 +1,417 @@
+{
+  "info": {
+    "name": "Smart Expense Tracker API Collection v2 (Auth & Isolation)",
+    "description": "Postman collection containing requests and sample responses for authentication and user-specific isolated endpoints of the Smart Expense Tracker application.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Dilli Royal\",\n  \"email\": \"dilli@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8081/api/auth/register",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8081",
+              "path": ["api", "auth", "register"]
+            }
+          },
+          "response": [
+            {
+              "name": "Successful Registration",
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"id\": 1,\n  \"fullName\": \"Dilli Royal\",\n  \"email\": \"dilli@example.com\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Login User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"dilli@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8081/api/auth/login",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8081",
+              "path": ["api", "auth", "login"]
+            }
+          },
+          "response": [
+            {
+              "name": "Successful Login",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...\",\n  \"user\": {\n    \"id\": 1,\n    \"fullName\": \"Dilli Royal\",\n    \"email\": \"dilli@example.com\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get User Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/api/auth/profile",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8081",
+              "path": ["api", "auth", "profile"]
+            }
+          },
+          "response": [
+            {
+              "name": "Successful Profile Retrieval",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"id\": 1,\n  \"fullName\": \"Dilli Royal\",\n  \"email\": \"dilli@example.com\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Expenses (JWT Authenticated)",
+      "item": [
+        {
+          "name": "Create Expense",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Office Rent\",\n  \"amount\": 15000.00,\n  \"category\": \"Utilities\",\n  \"description\": \"Monthly payment for office space\",\n  \"expenseDate\": \"2026-06-01\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8081/api/expenses",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8081",
+              "path": ["api", "expenses"]
+            }
+          },
+          "response": [
+            {
+              "name": "Successful Expense Creation",
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"id\": 1,\n  \"title\": \"Office Rent\",\n  \"amount\": 15000.00,\n  \"category\": \"Utilities\",\n  \"description\": \"Monthly payment for office space\",\n  \"expenseDate\": \"2026-06-01\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get All My Expenses",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/api/expenses",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8081",
+              "path": ["api", "expenses"]
+            }
+          },
+          "response": [
+            {
+              "name": "Successful Retrieval",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "body": "[\n  {\n    \"id\": 1,\n    \"title\": \"Office Rent\",\n    \"amount\": 15000.00,\n    \"category\": \"Utilities\",\n    \"description\": \"Monthly payment for office space\",\n    \"expenseDate\": \"2026-06-01\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Get Expense by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/api/expenses/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8081",
+              "path": ["api", "expenses", "1"]
+            }
+          },
+          "response": [
+            {
+              "name": "Successful Retrieval by ID",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"id\": 1,\n  \"title\": \"Office Rent\",\n  \"amount\": 15000.00,\n  \"category\": \"Utilities\",\n  \"description\": \"Monthly payment for office space\",\n  \"expenseDate\": \"2026-06-01\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update Expense",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Office Rent - June\",\n  \"amount\": 15500.00,\n  \"category\": \"Utilities\",\n  \"description\": \"Updated rental amount for office space\",\n  \"expenseDate\": \"2026-06-02\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8081/api/expenses/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8081",
+              "path": ["api", "expenses", "1"]
+            }
+          },
+          "response": [
+            {
+              "name": "Successful Update",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"id\": 1,\n  \"title\": \"Office Rent - June\",\n  \"amount\": 15500.00,\n  \"category\": \"Utilities\",\n  \"description\": \"Updated rental amount for office space\",\n  \"expenseDate\": \"2026-06-02\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Delete Expense",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/api/expenses/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8081",
+              "path": ["api", "expenses", "1"]
+            }
+          },
+          "response": [
+            {
+              "name": "Successful Deletion",
+              "status": "No Content",
+              "code": 204,
+              "_postman_previewlanguage": "plain",
+              "body": ""
+            }
+          ]
+        },
+        {
+          "name": "Get Expenses by Category",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/api/expenses/category/Utilities",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8081",
+              "path": ["api", "expenses", "category", "Utilities"]
+            }
+          },
+          "response": [
+            {
+              "name": "Successful Category Filter",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "body": "[\n  {\n    \"id\": 1,\n    \"title\": \"Office Rent\",\n    \"amount\": 15000.00,\n    \"category\": \"Utilities\",\n    \"description\": \"Monthly payment for office space\",\n    \"expenseDate\": \"2026-06-01\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Get Expenses within Date Range",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/api/expenses/date-range?startDate=2026-06-01&endDate=2026-06-15",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8081",
+              "path": ["api", "expenses", "date-range"],
+              "query": [
+                {
+                  "key": "startDate",
+                  "value": "2026-06-01"
+                },
+                {
+                  "key": "endDate",
+                  "value": "2026-06-15"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Successful Date Range Filter",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "body": "[\n  {\n    \"id\": 1,\n    \"title\": \"Office Rent\",\n    \"amount\": 15000.00,\n    \"category\": \"Utilities\",\n    \"description\": \"Monthly payment for office space\",\n    \"expenseDate\": \"2026-06-01\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Get Total Expenses Summary",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/api/expenses/summary",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8081",
+              "path": ["api", "expenses", "summary"]
+            }
+          },
+          "response": [
+            {
+              "name": "Successful Total Summary",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"total\": 15000.00\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Category Expenses Summary",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/api/expenses/summary/category",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8081",
+              "path": ["api", "expenses", "summary", "category"]
+            }
+          },
+          "response": [
+            {
+              "name": "Successful Category Summary",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"Utilities\": 15000.00\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Monthly Expenses Summary",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/api/expenses/summary/monthly",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8081",
+              "path": ["api", "expenses", "summary", "monthly"]
+            }
+          },
+          "response": [
+            {
+              "name": "Successful Monthly Summary",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"2026-06\": 15000.00\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
