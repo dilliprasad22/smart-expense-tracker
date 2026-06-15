@@ -56,8 +56,10 @@ export default function Register() {
       console.error('Registration failed:', error);
       if (error.response && error.response.data && error.response.data.message) {
         setErrors({ global: error.response.data.message });
+      } else if (error.request) {
+        setErrors({ global: 'Unable to connect to the backend server. Please verify the backend is running on port 8081.' });
       } else {
-        setErrors({ global: 'Registration failed. Email might already be registered.' });
+        setErrors({ global: 'Registration failed. Please try again.' });
       }
     } finally {
       setIsLoading(false);

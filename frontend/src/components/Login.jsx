@@ -45,8 +45,10 @@ export default function Login({ onLoginSuccess }) {
       console.error('Login failed:', error);
       if (error.response && error.response.data && error.response.data.message) {
         setErrors({ global: error.response.data.message });
+      } else if (error.request) {
+        setErrors({ global: 'Unable to connect to the backend server. Please verify the backend is running on port 8081.' });
       } else {
-        setErrors({ global: 'Invalid email or password' });
+        setErrors({ global: 'Invalid email or password.' });
       }
     } finally {
       setIsLoading(false);
